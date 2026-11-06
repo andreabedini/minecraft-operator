@@ -1,0 +1,19 @@
+# Written by hand: controller-gen only generates role.yaml in this directory.
+#
+# Aggregates into the built-in `view` ClusterRole, so anyone who can read a
+# namespace's workloads can read its MinecraftInstances too. The API holds
+# only references to Secrets (configFiles secretKeyRef), never their values,
+# and the supervisor tokens and management secret live in the <name>-supervisor
+# Secret, which `view` excludes. Keep it that way: a field that takes a secret
+# value inline would leak it to every viewer. jvm.env and podOverrides are
+# free-form, so a secret put there by the instance's author is readable too.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: minecraft-operator-minecraftinstance-viewer
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-view: "true"
+rules:
+  - apiGroups: [minecraft.bedini.au]
+    resources: [minecraftinstances, minecraftinstances/status]
+    verbs: [get, list, watch]
