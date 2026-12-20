@@ -9,6 +9,9 @@ kubectl = "1.37"
 "go:google.golang.org/protobuf/cmd/protoc-gen-go" = "latest"
 "go:sigs.k8s.io/controller-tools/cmd/controller-gen" = "latest"
 ko = "latest"
+# The e2e tests run kind under rootless podman. podman 6 reports container
+# labels as a list, which kind handles from 0.33 (kubernetes-sigs/kind#4203).
+kind = "0.33"
 
 [env]
 _.path = ["{{config_root}}/bin"]
